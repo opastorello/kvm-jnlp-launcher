@@ -221,6 +221,40 @@ instale o [Temurin 8](https://adoptium.net/temurin/releases/?version=8) ou passe
 **Duplo clique não faz nada.** Rode o mesmo arquivo com `-Console` para ver o erro; o
 lançamento pela associação é sem janela e só abre diálogo quando falha.
 
+### Não é problema do lançador, mas você vai esbarrar
+
+**Ctrl+Alt+Del reinicia o servidor em vez de desbloquear.** O KVM só transporta as teclas;
+quem decide o que elas significam é o sistema do alvo. No Linux com systemd,
+`ctrl-alt-del.target` é alias de `reboot.target`, ou seja, a sequência é literalmente um
+comando de reboot. No Windows ela desbloqueia normalmente — se um alvo Windows reinicia,
+ele não estava na tela de logon, e sim em POST/BIOS, onde Ctrl+Alt+Del é warm reset por
+definição.
+
+Desative em cada host Linux:
+
+```bash
+sudo systemctl mask ctrl-alt-del.target
+sudo systemctl daemon-reload
+systemctl status ctrl-alt-del.target    # deve aparecer "masked"
+```
+
+Confira também o nível do kernel. Se este valor for `1`, o kernel reinicia na hora sem
+consultar o init, e mascarar o target não muda nada:
+
+```bash
+cat /proc/sys/kernel/ctrl-alt-del       # 0 = init decide | 1 = reset imediato
+sudo sysctl -w kernel.ctrl-alt-del=0
+echo 'kernel.ctrl-alt-del = 0' | sudo tee /etc/sysctl.d/99-no-cad.conf
+```
+
+Em init pré-systemd, comente a linha `ca::ctrlaltdel:/sbin/shutdown -r now` no
+`/etc/inittab`. Mesmo com o target mascarado, o systemd ainda força reboot com sete
+Ctrl+Alt+Del em dois segundos — então não martele a tecla.
+
+**Ctrl+Alt+Del não faz absolutamente nada.** Apertar no seu próprio teclado nunca chega ao
+alvo: o Windows intercepta localmente como Secure Attention Sequence. Mande pelo menu
+**Macros** do viewer.
+
 ## Testado com
 
 | Appliance | Viewer | Resultado |

@@ -218,6 +218,39 @@ JRE's own configuration is untouched.
 **Nothing happens on double-click.** Run the same file with `-Console` to see the error;
 association launches are windowless and only pop up a dialog on failure.
 
+### Not a launcher problem, but you will hit it
+
+**Ctrl+Alt+Del reboots the server instead of unlocking it.** The KVM only forwards
+keystrokes; the target OS decides what they mean. On Linux with systemd,
+`ctrl-alt-del.target` is an alias of `reboot.target`, so the sequence really is a reboot
+command. Windows unlocks normally — if a Windows target reboots, it was not at the logon
+screen but at POST/BIOS, where Ctrl+Alt+Del is a warm reset by definition.
+
+Disable it on each Linux host:
+
+```bash
+sudo systemctl mask ctrl-alt-del.target
+sudo systemctl daemon-reload
+systemctl status ctrl-alt-del.target    # should read "masked"
+```
+
+Check the kernel level too. If this reads `1`, the kernel resets immediately without
+consulting init, and masking the target changes nothing:
+
+```bash
+cat /proc/sys/kernel/ctrl-alt-del       # 0 = init decides | 1 = immediate reset
+sudo sysctl -w kernel.ctrl-alt-del=0
+echo 'kernel.ctrl-alt-del = 0' | sudo tee /etc/sysctl.d/99-no-cad.conf
+```
+
+On pre-systemd init, comment out `ca::ctrlaltdel:/sbin/shutdown -r now` in `/etc/inittab`.
+Even with the target masked, systemd still force-reboots on seven Ctrl+Alt+Del within two
+seconds, so do not hammer the key.
+
+**Ctrl+Alt+Del does nothing at all.** Pressing it on your own keyboard never reaches the
+target: Windows intercepts it locally as the Secure Attention Sequence. Send it from the
+viewer's **Macros** menu instead.
+
 ## Tested with
 
 | Appliance | Viewer | Result |
