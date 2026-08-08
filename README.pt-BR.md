@@ -1,8 +1,7 @@
 <h1 align="center">JNLP Launcher</h1>
 
 <p align="center">
-  Abre viewers <code>.jnlp</code> de KVM Avocent / Dell em Windows atual,<br>
-  sem Java Web Start.
+  Abre viewers <code>.jnlp</code> de KVM Avocent / Dell em Windows atual, sem Java Web Start.
 </p>
 
 <p align="center">

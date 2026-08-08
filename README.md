@@ -1,8 +1,7 @@
 <h1 align="center">JNLP Launcher</h1>
 
 <p align="center">
-  Open Avocent / Dell KVM <code>.jnlp</code> viewers on a modern Windows machine,<br>
-  without Java Web Start.
+  Open Avocent / Dell KVM <code>.jnlp</code> viewers on a modern Windows machine, without Java Web Start.
 </p>
 
 <p align="center">
