@@ -1,8 +1,21 @@
-# JNLP Launcher
+<h1 align="center">JNLP Launcher</h1>
 
-Abre viewers `.jnlp` de KVM Avocent / Dell em Windows atual, sem Java Web Start.
+<p align="center">
+  Abre viewers <code>.jnlp</code> de KVM Avocent / Dell em Windows atual,<br>
+  sem Java Web Start.
+</p>
 
-*Read this in [English](README.md).*
+<p align="center">
+  <img alt="Licença: MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg">
+  <img alt="Plataforma: Windows" src="https://img.shields.io/badge/plataforma-Windows-0078D6.svg">
+  <img alt="Java 8 ou 7" src="https://img.shields.io/badge/Java-8%20%7C%207-E76F00.svg">
+  <img alt="PowerShell" src="https://img.shields.io/badge/PowerShell-5.1%2B-5391FE.svg">
+  <img alt="Não precisa de admin" src="https://img.shields.io/badge/admin-n%C3%A3o%20necess%C3%A1rio-2ea44f.svg">
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> · <b>Português (Brasil)</b>
+</p>
 
 ---
 
@@ -106,7 +119,7 @@ Java 9+ não funciona: esses viewers dependem de APIs removidas depois do Java 8
 ## Instalação
 
 ```powershell
-git clone https://github.com/nicolaspastorello/kvm-jnlp-launcher.git
+git clone https://github.com/opastorello/kvm-jnlp-launcher.git
 cd kvm-jnlp-launcher
 .\Install.ps1
 ```

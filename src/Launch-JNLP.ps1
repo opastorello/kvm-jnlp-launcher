@@ -44,7 +44,7 @@
     .\Launch-JNLP.ps1 viewer.jnlp -Console -LegacyTls
 
 .LINK
-    https://github.com/nicolaspastorello/kvm-jnlp-launcher
+    https://github.com/opastorello/kvm-jnlp-launcher
 #>
 [CmdletBinding()]
 param(
