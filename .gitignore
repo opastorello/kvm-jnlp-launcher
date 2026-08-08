@@ -1,0 +1,13 @@
+# Runtime artifacts created by the launcher
+lib/
+natives/
+logs/
+legacy-tls.properties
+
+# Never commit these: they carry appliance hostnames, usernames and
+# single-use session tokens in plain text.
+*.jnlp
+
+# Windows
+Thumbs.db
+desktop.ini
